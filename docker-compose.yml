@@ -1,0 +1,32 @@
+services:
+  localstack:
+    image: localstack/localstack:3.8
+    ports:
+      - "4566:4566"
+    environment:
+      # Sin SERVICES: CDK bootstrap necesita cloudformation, ssm, iam, ecr, etc.
+      LAMBDA_EXECUTOR: docker
+    volumes:
+      # Necesario para que LocalStack ejecute las Lambdas en contenedores
+      - /var/run/docker.sock:/var/run/docker.sock
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4566/_localstack/health"]
+      interval: 5s
+      retries: 12
+
+  postgres:
+    image: postgres:16-alpine
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_USER: poc
+      POSTGRES_PASSWORD: poc
+      POSTGRES_DB: pen
+    volumes:
+      - ./poc/seed.sql:/docker-entrypoint-initdb.d/01-seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U poc -d pen"]
+      interval: 3s
+      retries: 20

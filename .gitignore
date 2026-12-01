@@ -1,0 +1,20 @@
+# Dependencias y salidas de build
+node_modules/
+dist/
+cdk.out/
+*.tsbuildinfo
+
+# Archivos temporales / locales
+*.stackdump
+*.log
+.DS_Store
+.vscode/
+.idea/
+
+# Configuración local de Claude Code (puede contener permisos/rutas personales)
+.claude/settings.local.json
+
+# Secretos reales (poc/.env.poc contiene solo credenciales ficticias de LocalStack y se versiona)
+.env
+.env.local
+*.pem
